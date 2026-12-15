@@ -117,36 +117,4 @@ function setUpPreview(button) {
   loadPreview();
 }
 
-function showIntro() {
-  const intro = document.querySelector(".gallery-intro");
-  let closing = false;
-
-  function dismiss() {
-    if (closing) return;
-    closing = true;
-    // Restart the exit fade even if the entry animation is still running.
-    intro.classList.add("is-closing");
-    const fade = intro.getAnimations().find((animation) =>
-      animation.animationName === "intro-fade-out"
-    );
-    function close() {
-      intro.close();
-      window.removeEventListener("keydown", onKey, true);
-    }
-    if (fade) fade.finished.then(close, close);
-    else close();
-  }
-
-  function onKey(event) {
-    event.preventDefault();
-    event.stopPropagation();
-    dismiss();
-  }
-
-  intro.addEventListener("click", dismiss);
-  window.addEventListener("keydown", onKey, true);
-  intro.showModal();
-}
-
 document.querySelectorAll(".gallery-preview").forEach(setUpPreview);
-showIntro();
