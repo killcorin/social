@@ -7,21 +7,18 @@
   <link rel="preload" href="./fonts/pixelta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/lo-res.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="./header.js" defer></script>
   <script src="./vfx.js" defer></script>
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"></div>
-  <main class="landing gallery-page">
-    <h1>placeholder</h1>
-    <nav class="page-links" aria-label="Site navigation">
-      <a href="./kits.html">sound kits</a>
-      <a href="./vfx.html" aria-current="page">vfx gallery</a>
-    </nav>
+  <header class="site-header" data-page="vfx"></header>
+  <main class="gallery-page">
+    <p class="gallery-instructions">hover over visuals to view<br>click visuals to see original post</p>
     <section class="gallery-grid" aria-label="VFX portfolio">
-      <!-- Set a preview's data-url to its project's website when available. -->
+      <!-- Set a preview's data-url to its original post URL when available. -->
       <article class="gallery-panel">
-        <h2>beatpost</h2>
-        <p>killcorin</p>
+        <h2>beatpost by killcorin</h2>
         <p><time datetime="2026-04">april 2026</time></p>
         <button class="gallery-preview" type="button" aria-label="Preview beatpost by killcorin" data-gif="./images/killcorin2.gif" data-url="">
           <img class="gif-still" alt="">
@@ -29,8 +26,7 @@
         </button>
       </article>
       <article class="gallery-panel">
-        <h2>beatpost</h2>
-        <p>neekoh</p>
+        <h2>beatpost by neekoh</h2>
         <p><time datetime="2026-11">november 2026</time></p>
         <button class="gallery-preview" type="button" aria-label="Preview beatpost by neekoh" data-gif="./images/neekoh.gif" data-url="">
           <img class="gif-still" alt="">
@@ -38,8 +34,7 @@
         </button>
       </article>
       <article class="gallery-panel">
-        <h2>beatpost</h2>
-        <p>razxe</p>
+        <h2>beatpost by razxe</h2>
         <p><time datetime="2026-10">october 2026</time></p>
         <button class="gallery-preview" type="button" aria-label="Preview beatpost by razxe" data-gif="./images/razxe.gif" data-url="">
           <img class="gif-still" alt="">
@@ -47,8 +42,7 @@
         </button>
       </article>
       <article class="gallery-panel">
-        <h2>beatpost</h2>
-        <p>unealty</p>
+        <h2>beatpost by unealty</h2>
         <p><time datetime="2026-08">august 2026</time></p>
         <button class="gallery-preview" type="button" aria-label="Preview beatpost by unealty" data-gif="./images/unealty.gif" data-url="">
           <img class="gif-still" alt="">
@@ -56,18 +50,14 @@
         </button>
       </article>
       <article class="gallery-panel">
-        <h2>beatpost</h2>
-        <p>sp0b</p>
+        <h2>beatpost by sp0b</h2>
         <p><time datetime="2026-08">august 2026</time></p>
-        <button class="gallery-preview" type="button" aria-label="Preview beatpost by sp0b" data-gif="./images/sp0b.gif" data-url="">
+        <button class="gallery-preview" type="button" aria-label="Preview beatpost by sp0b" data-gif="./images/spob.gif" data-url="">
           <img class="gif-still" alt="">
           <span class="preview-status" aria-hidden="true"></span>
         </button>
       </article>
     </section>
   </main>
-  <dialog class="gallery-intro" aria-label="Gallery instructions">
-    <button type="button" autofocus>hover over images to see visuals</button>
-  </dialog>
 </body>
 </html>
