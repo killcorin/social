@@ -1,4 +1,3 @@
-// Keep the GIF headers, palettes, and first image block, then add a GIF trailer.
 function firstFrameGif(bytes) {
   const signature = String.fromCharCode(...bytes.subarray(0, 6));
   if (bytes.length < 13 || !["GIF87a", "GIF89a"].includes(signature)) {
