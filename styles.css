@@ -43,6 +43,7 @@ body {
 }
 
 .site-header,
+.social-links,
 .gallery-page {
   position: relative;
   z-index: 1;
@@ -87,6 +88,40 @@ body {
 }
 
 .page-links a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.social-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(1rem, 3vw, 2rem);
+  max-width: 48rem;
+  margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+  padding-inline: 1.25rem;
+  font: 1rem "Lo-Res", ui-monospace, monospace;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border-bottom: 1px solid rgb(255 255 255 / 30%);
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.22em;
+}
+
+.social-links a::after {
+  content: "";
+  flex: 0 0 1.25rem;
+  aspect-ratio: 1;
+  background: url("./images/redirect.png") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.social-links a:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 
@@ -202,6 +237,10 @@ body {
 }
 
 @media (max-width: 38rem) {
+  .social-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .gallery-grid {
     grid-template-columns: minmax(0, 1fr);
   }
