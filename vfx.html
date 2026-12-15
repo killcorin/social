@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vfx gallery</title>
+  <link rel="preload" href="./fonts/pixelta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/lo-res.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="./vfx.js" defer></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="landing gallery-page">
+    <h1>placeholder</h1>
+    <nav class="page-links" aria-label="Site navigation">
+      <a href="./kits.html">sound kits</a>
+      <a href="./vfx.html" aria-current="page">vfx gallery</a>
+    </nav>
+    <section class="gallery-grid" aria-label="VFX portfolio">
+      <!-- Set a preview's data-url to its project's website when available. -->
+      <article class="gallery-panel">
+        <h2>beatpost</h2>
+        <p>killcorin</p>
+        <p><time datetime="2026-04">april 2026</time></p>
+        <button class="gallery-preview" type="button" aria-label="Preview beatpost by killcorin" data-gif="./images/killcorin2.gif" data-url="">
+          <img class="gif-still" alt="">
+          <span class="preview-status" aria-hidden="true"></span>
+        </button>
+      </article>
+      <article class="gallery-panel">
+        <h2>beatpost</h2>
+        <p>neekoh</p>
+        <p><time datetime="2026-11">november 2026</time></p>
+        <button class="gallery-preview" type="button" aria-label="Preview beatpost by neekoh" data-gif="./images/neekoh.gif" data-url="">
+          <img class="gif-still" alt="">
+          <span class="preview-status" aria-hidden="true"></span>
+        </button>
+      </article>
+      <article class="gallery-panel">
+        <h2>beatpost</h2>
+        <p>razxe</p>
+        <p><time datetime="2026-10">october 2026</time></p>
+        <button class="gallery-preview" type="button" aria-label="Preview beatpost by razxe" data-gif="./images/razxe.gif" data-url="">
+          <img class="gif-still" alt="">
+          <span class="preview-status" aria-hidden="true"></span>
+        </button>
+      </article>
+      <article class="gallery-panel">
+        <h2>beatpost</h2>
+        <p>unealty</p>
+        <p><time datetime="2026-08">august 2026</time></p>
+        <button class="gallery-preview" type="button" aria-label="Preview beatpost by unealty" data-gif="./images/unealty.gif" data-url="">
+          <img class="gif-still" alt="">
+          <span class="preview-status" aria-hidden="true"></span>
+        </button>
+      </article>
+      <article class="gallery-panel">
+        <h2>beatpost</h2>
+        <p>sp0b</p>
+        <p><time datetime="2026-08">august 2026</time></p>
+        <button class="gallery-preview" type="button" aria-label="Preview beatpost by sp0b" data-gif="./images/sp0b.gif" data-url="">
+          <img class="gif-still" alt="">
+          <span class="preview-status" aria-hidden="true"></span>
+        </button>
+      </article>
+    </section>
+  </main>
+  <dialog class="gallery-intro" aria-label="Gallery instructions">
+    <button type="button" autofocus>hover over images to see visuals</button>
+  </dialog>
+</body>
+</html>
