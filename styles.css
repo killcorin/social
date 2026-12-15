@@ -1,12 +1,12 @@
 @font-face {
   font-family: Pixelta;
-  src: url("./pixelta.woff2") format("woff2");
+  src: url("./fonts/pixelta.woff2") format("woff2");
   font-display: swap;
 }
 
 @font-face {
   font-family: "Lo-Res";
-  src: url("./lo-res.woff2") format("woff2");
+  src: url("./fonts/lo-res.woff2") format("woff2");
   font-display: swap;
 }
 
