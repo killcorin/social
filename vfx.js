@@ -38,10 +38,8 @@ function firstFrameGif(bytes) {
 
 function setUpPreview(button) {
   const still = button.querySelector(".gif-still");
-  const status = button.querySelector(".preview-status");
   let gif;
   let live;
-  let playbackUrl;
   let wantsPlayback = false;
 
   function play() {
@@ -55,9 +53,8 @@ function setUpPreview(button) {
     animation.addEventListener("load", () => {
       if (live === animation) button.classList.add("is-playing");
     }, { once: true });
-    playbackUrl = URL.createObjectURL(gif);
     button.append(animation);
-    animation.src = playbackUrl;
+    animation.src = URL.createObjectURL(gif);
   }
 
   function stop() {
@@ -65,7 +62,7 @@ function setUpPreview(button) {
     button.classList.remove("is-playing");
     if (live) {
       live.remove();
-      URL.revokeObjectURL(playbackUrl);
+      URL.revokeObjectURL(live.src);
       live = null;
     }
   }
@@ -86,7 +83,7 @@ function setUpPreview(button) {
       if (wantsPlayback) play();
     } catch {
       still.remove();
-      status.textContent = "preview unavailable";
+      button.insertAdjacentHTML("beforeend", '<span class="preview-status" aria-hidden="true">preview unavailable</span>');
     }
   }
 
@@ -101,7 +98,7 @@ function setUpPreview(button) {
   });
   button.addEventListener("blur", stop);
   button.addEventListener("click", (event) => {
-    const destination = button.dataset.url.trim();
+    const destination = button.dataset.url?.trim();
     if (destination) {
       window.location.assign(destination);
     } else if (event.pointerType === "mouse" && button.matches(":hover")) {
