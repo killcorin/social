@@ -1,11 +1,12 @@
 const header = document.querySelector(".site-header");
 
 header.innerHTML = `
-  <h1>placeholder</h1>
+  <h1>killcorin</h1>
   <nav class="page-links" aria-label="Site navigation">
     <a href="./index.html">home</a>
     <a href="./vfx.html">vfx gallery</a>
     <a href="./kits.html">sound kits</a>
+    <a href="./contact.html">contact</a>
   </nav>
 `;
 
