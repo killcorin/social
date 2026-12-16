@@ -44,6 +44,7 @@ body {
 
 .site-header,
 .social-links,
+.kit-page,
 .gallery-page {
   position: relative;
   z-index: 1;
@@ -162,6 +163,49 @@ body {
   }
 }
 
+.kit-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  width: min(calc(100% - 2.5rem), 54rem);
+  margin: clamp(2rem, 4vw, 3.5rem) auto 4rem;
+  font: 1rem / 1.6 "Lo-Res", ui-monospace, monospace;
+  text-shadow: var(--text-glow);
+}
+
+.kit-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.kit-details h2 {
+  margin: 0;
+  font: 400 clamp(2rem, 4.5vw, 3.5rem) / 1.05 Pixelta, Georgia, serif;
+}
+
+.kit-label {
+  margin: 0 0 0.35rem;
+}
+
+.kit-total {
+  margin-bottom: 0;
+}
+
+.kit-details ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-download {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
 .gallery-page {
   padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 7.5vw, 8rem) 4rem;
   font-family: "Lo-Res", ui-monospace, monospace;
@@ -197,6 +241,11 @@ body {
   line-height: 1.4;
 }
 
+.kit-cover,
+.gallery-preview {
+  box-shadow: 0 0 7px rgb(255 255 255 / 22%), 0 0 19px rgb(255 255 255 / 12%);
+}
+
 .gallery-preview {
   position: relative;
   display: block;
@@ -209,7 +258,6 @@ body {
   border: 0;
   color: inherit;
   background: #120c0e;
-  box-shadow: 0 0 7px rgb(255 255 255 / 22%), 0 0 19px rgb(255 255 255 / 12%);
   cursor: pointer;
 }
 
@@ -266,6 +314,7 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .kit-page,
   .gallery-grid {
     grid-template-columns: minmax(0, 1fr);
   }
