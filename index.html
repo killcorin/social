@@ -6,10 +6,612 @@
   <title>killcorin</title>
   <link rel="preload" href="./fonts/pixelta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/lo-res.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="./header.js" defer></script>
+  <style>
+    @font-face {
+      font-family: Pixelta;
+      src: url("./fonts/pixelta.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Lo-Res";
+      src: url("./fonts/lo-res.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable both-edges;
+    }
+
+    body {
+      --text-glow: 0 0 0.14em rgb(255 255 255 / 44%), 0 0 0.43em rgb(255 255 255 / 30%);
+      --title-glow: 0 0 0.065em rgb(255 255 255 / 34%), 0 0 0.21em rgb(255 255 255 / 36%);
+      margin: 0;
+      color: #fff;
+      background: #140909;
+    }
+
+    body::before,
+    .screen-fade {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .screen-fade {
+      z-index: 2;
+      background: #000;
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .screen-fade {
+        animation: page-fade-in 500ms ease-out 200ms both;
+      }
+    }
+
+    @keyframes page-fade-in {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    body::before {
+      content: "";
+      --tile-width: 640px;
+      --tile-height: 920px;
+      --start-x: 64px;
+      --start-y: 104px;
+      z-index: 0;
+      background-image: url("./images/background.png");
+      background-size: var(--tile-width) var(--tile-height);
+      background-position: var(--start-x) var(--start-y);
+      animation: drift 180s linear infinite;
+    }
+
+    .site-header,
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-links,
+    .social-links,
+    .kit-page,
+    .gallery-page,
+    .gallery-instructions,
+    .gallery-panel h2 {
+      text-shadow: var(--text-glow);
+    }
+
+    .site-header h1,
+    .kit-details h2 {
+      text-shadow: var(--title-glow);
+    }
+
+    .site-header {
+      display: grid;
+      justify-items: center;
+      gap: clamp(0.35rem, 1.2vw, 0.85rem);
+      padding: clamp(2.5rem, 7vw, 5.5rem) 1.25rem 0;
+      text-align: center;
+    }
+
+    .site-header[data-page="home"] {
+      min-height: 100vh;
+      min-height: 100dvh;
+      align-content: center;
+      padding: 1.25rem;
+    }
+
+    .site-header.above-fade {
+      z-index: 3;
+    }
+
+    [data-view][hidden] {
+      display: none;
+    }
+
+    .site-header h1 {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      margin: 0;
+      font-family: Pixelta, Georgia, serif;
+      font-size: clamp(2rem, 16vw, 8rem);
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .page-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem clamp(1rem, 4vw, 2.75rem);
+      font-family: "Lo-Res", ui-monospace, monospace;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+    }
+
+    .page-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 0.22em;
+    }
+
+    .page-links a:is(:hover, :focus-visible) {
+      text-decoration: underline;
+    }
+
+    .social-links {
+      display: grid;
+      width: fit-content;
+      margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+      padding-inline: 1.25rem;
+      font: clamp(1.25rem, 3.5vw, 1.85rem) "Lo-Res", ui-monospace, monospace;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-height: 2.75rem;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .social-links a::after {
+      content: "";
+      flex: 0 0 1.25rem;
+      aspect-ratio: 1;
+      background: url("./images/redirect.png") center / contain no-repeat;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 0 2px rgb(255 255 255 / 24%))
+        drop-shadow(0 0 4px rgb(255 255 255 / 14%));
+    }
+
+    @keyframes drift {
+      to {
+        background-position: calc(var(--start-x) + var(--tile-width))
+          calc(var(--start-y) + var(--tile-height));
+      }
+    }
+
+    .kit-page {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 2.25rem);
+      width: min(calc(100% - 2.5rem), 54rem);
+      margin: clamp(2rem, 4vw, 3.5rem) auto 4rem;
+      font: 1rem / 1.6 "Lo-Res", ui-monospace, monospace;
+    }
+
+    .kit-cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+
+    .kit-details h2 {
+      margin: 0;
+      font: 400 clamp(2rem, 4.5vw, 3.5rem) / 1.05 Pixelta, Georgia, serif;
+    }
+
+    .kit-label {
+      margin: 0 0 0.35rem;
+    }
+
+    .kit-total {
+      margin-bottom: 0;
+    }
+
+    .kit-details ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .kit-download {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+    }
+
+    .gallery-page {
+      padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 7.5vw, 8rem) 4rem;
+      font-family: "Lo-Res", ui-monospace, monospace;
+    }
+
+    .gallery-instructions {
+      margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+      font-size: 1.125rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.75rem, 5vw, 4rem) clamp(1.25rem, 6vw, 5rem);
+      max-width: 52rem;
+      margin-inline: auto;
+    }
+
+    .gallery-panel :is(h2, p) {
+      margin: 0;
+    }
+
+    .gallery-panel h2 {
+      font-size: 1.375rem;
+      font-weight: 400;
+    }
+
+    .gallery-panel p {
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .kit-cover,
+    .gallery-preview {
+      box-shadow: 0 0 7px rgb(255 255 255 / 22%), 0 0 19px rgb(255 255 255 / 12%);
+    }
+
+    .gallery-preview {
+      position: relative;
+      display: block;
+      isolation: isolate;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin-top: 0.85rem;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      background: #120c0e;
+      cursor: pointer;
+    }
+
+    .gallery-preview img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .gif-live {
+      opacity: 0;
+    }
+
+    .gallery-preview.is-playing .gif-still {
+      visibility: hidden;
+    }
+
+    .gallery-preview.is-playing .gif-live {
+      opacity: 1;
+    }
+
+    .gallery-preview::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0.23;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+
+    .gallery-preview.is-playing::after {
+      opacity: 0;
+    }
+
+    .gallery-preview:focus-visible {
+      outline: 1px solid #fff;
+      outline-offset: 4px;
+    }
+
+    .preview-status {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font: 0.875rem "Lo-Res", ui-monospace, monospace;
+      pointer-events: none;
+    }
+
+    @media (max-width: 38rem) {
+      .kit-page,
+      .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before {
+        animation: none;
+      }
+
+      .gallery-preview::after {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header" data-page="index"></header>
+  <header class="site-header" data-page="home">
+    <h1>killcorin</h1>
+    <nav class="page-links" aria-label="Site navigation">
+      <a href="#home" aria-current="page">home</a>
+      <a href="#vfx">vfx gallery</a>
+      <a href="#kits">sound kits</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+  <main hidden>
+    <section data-view="vfx" hidden class="gallery-page">
+      <p class="gallery-instructions">hover over visuals to view<br>click visuals to see original post</p>
+      <section class="gallery-grid" aria-label="VFX portfolio">
+        <article class="gallery-panel">
+          <h2>killcorin beatpost</h2>
+          <p><time datetime="2026-04">april 2026</time></p>
+          <button class="gallery-preview" type="button" aria-label="Preview killcorin beatpost" data-gif="./images/killcorin2.gif">
+            <img class="gif-still" alt="">
+          </button>
+        </article>
+        <article class="gallery-panel">
+          <h2>neekoh beatpost</h2>
+          <p><time datetime="2026-11">november 2026</time></p>
+          <button class="gallery-preview" type="button" aria-label="Preview neekoh beatpost" data-gif="./images/neekoh.gif">
+            <img class="gif-still" alt="">
+          </button>
+        </article>
+        <article class="gallery-panel">
+          <h2>razxe beatpost</h2>
+          <p><time datetime="2026-10">october 2026</time></p>
+          <button class="gallery-preview" type="button" aria-label="Preview razxe beatpost" data-gif="./images/razxe.gif">
+            <img class="gif-still" alt="">
+          </button>
+        </article>
+        <article class="gallery-panel">
+          <h2>unealty beatpost</h2>
+          <p><time datetime="2026-08">august 2026</time></p>
+          <button class="gallery-preview" type="button" aria-label="Preview unealty beatpost" data-gif="./images/unealty.gif">
+            <img class="gif-still" alt="">
+          </button>
+        </article>
+        <article class="gallery-panel">
+          <h2>sp0b beatpost</h2>
+          <p><time datetime="2026-08">august 2026</time></p>
+          <button class="gallery-preview" type="button" aria-label="Preview sp0b beatpost" data-gif="./images/spob.gif">
+            <img class="gif-still" alt="">
+          </button>
+        </article>
+      </section>
+    </section>
+
+    <section data-view="kits" hidden class="kit-page" aria-labelledby="kit-heading">
+      <a href="https://www.instagram.com/p/DR71GUXkucX" aria-label="View the re10k drum kit post on Instagram">
+        <img class="kit-cover" src="./images/cover_re10k.png" loading="lazy" alt="">
+      </a>
+      <div class="kit-details">
+        <p class="kit-label">(free download)</p>
+        <h2 id="kit-heading">re10k drum kit</h2>
+        <p>my newly refurbished drum kit celebrating 10k+ followers on tiktok, with fixed 808 tuning, more textures and new mixer presets (for FL)</p>
+        <p class="kit-total">430 total sounds</p>
+        <ul role="list">
+          <li>27 808s / 26 kicks (+21 hard kicks)</li>
+          <li>17 hi-hats / 18 open hats</li>
+          <li>14 claps / 24 snares</li>
+          <li>9 percs / 24 breaks</li>
+          <li>160 sfx / 21 textures</li>
+          <li>22 voxes (+48 voice lines)</li>
+          <li>20 mixer presets</li>
+        </ul>
+        <p>click <a class="kit-download" href="https://www.dropbox.com/scl/fo/1t58v45cdvgzb9o4jorzk/ANWyv9DoNExIVt0LZkUGaSs?rlkey=l27lm1qvn39rhj9cnzejxkzd4&amp;st=bemsxw3i&amp;dl=0">here</a> to download</p>
+      </div>
+    </section>
+
+    <nav data-view="contact" hidden class="social-links" aria-label="Social media">
+      <a href="https://www.tiktok.com/">tiktok</a>
+      <a href="https://www.instagram.com/">instagram</a>
+      <a href="https://soundcloud.com/">soundcloud</a>
+      <a href="https://discord.com/">discord</a>
+    </nav>
+  </main>
+  <div class="screen-fade" aria-hidden="true"></div>
+  <script>
+    function firstFrameGif(bytes) {
+      const signature = String.fromCharCode(...bytes.subarray(0, 6));
+      if (bytes.length < 13 || !["GIF87a", "GIF89a"].includes(signature)) {
+        throw new Error("The preview file is not a GIF.");
+      }
+
+      function paletteSize(flags) {
+        return flags & 0x80 ? 3 * (2 ** ((flags & 7) + 1)) : 0;
+      }
+
+      function skipSubBlocks(start) {
+        let offset = start;
+        while (offset < bytes.length) {
+          const length = bytes[offset++];
+          if (length === 0) return offset;
+          offset += length;
+        }
+        throw new Error("The GIF data ends early.");
+      }
+
+      let offset = 13 + paletteSize(bytes[10]);
+      while (offset < bytes.length) {
+        const block = bytes[offset++];
+        if (block === 0x21) {
+          offset = skipSubBlocks(offset + 1);
+        } else if (block === 0x2c && offset + 9 < bytes.length) {
+          const imageData = offset + 9 + paletteSize(bytes[offset + 8]);
+          const end = skipSubBlocks(imageData + 1);
+          return new Blob([bytes.subarray(0, end), Uint8Array.of(0x3b)], {
+            type: "image/gif",
+          });
+        } else {
+          break;
+        }
+      }
+      throw new Error("No complete GIF frame was found.");
+    }
+
+    function setUpPreview(button) {
+      const still = button.querySelector(".gif-still");
+      let gif;
+      let live;
+      let wantsPlayback = false;
+
+      function play() {
+        wantsPlayback = true;
+        if (!gif || live) return;
+
+        const animation = new Image();
+        live = animation;
+        animation.className = "gif-live";
+        animation.alt = "";
+        animation.addEventListener("load", () => {
+          if (live === animation) button.classList.add("is-playing");
+        }, { once: true });
+        button.append(animation);
+        animation.src = URL.createObjectURL(gif);
+      }
+
+      function stop() {
+        wantsPlayback = false;
+        button.classList.remove("is-playing");
+        if (live) {
+          live.remove();
+          URL.revokeObjectURL(live.src);
+          live = null;
+        }
+      }
+
+      async function loadPreview() {
+        try {
+          const response = await fetch(button.dataset.gif);
+          if (!response.ok) throw new Error("The GIF could not be loaded.");
+          const buffer = await response.arrayBuffer();
+          const stillUrl = URL.createObjectURL(firstFrameGif(new Uint8Array(buffer)));
+          try {
+            still.src = stillUrl;
+            await still.decode();
+          } finally {
+            URL.revokeObjectURL(stillUrl);
+          }
+          gif = new Blob([buffer], { type: "image/gif" });
+          if (wantsPlayback) play();
+        } catch {
+          still.remove();
+          button.insertAdjacentHTML("beforeend", '<span class="preview-status" aria-hidden="true">preview unavailable</span>');
+        }
+      }
+
+      button.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "touch") play();
+      });
+      button.addEventListener("pointerleave", (event) => {
+        if (event.pointerType !== "touch") stop();
+      });
+      button.addEventListener("focus", () => {
+        if (button.matches(":focus-visible")) play();
+      });
+      button.addEventListener("blur", stop);
+      button.addEventListener("click", (event) => {
+        const destination = button.dataset.url?.trim();
+        if (destination) {
+          window.location.assign(destination);
+        } else if (event.pointerType === "mouse" && button.matches(":hover")) {
+          return;
+        } else if (wantsPlayback) {
+          stop();
+        } else {
+          play();
+        }
+      });
+
+      loadPreview();
+      return stop;
+    }
+
+    const header = document.querySelector(".site-header");
+    const content = document.querySelector("main");
+    const screenFade = document.querySelector(".screen-fade");
+    const navLinks = [...header.querySelectorAll(".page-links a")];
+    const views = [...content.querySelectorAll("[data-view]")];
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let currentPage = "home";
+    let stopPreviews = [];
+    let switching = false;
+
+    function pageFromHash() {
+      const page = location.hash.slice(1);
+      return views.some((view) => view.dataset.view === page) ? page : "home";
+    }
+
+    function showPage(page) {
+      if (currentPage === "vfx") stopPreviews.forEach((stop) => stop());
+      currentPage = page;
+      header.dataset.page = page;
+      const activeLink = navLinks.find((link) => link.hash === "#" + page);
+      for (const link of navLinks) {
+        if (link === activeLink) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+      document.title = page === "home" ? "killcorin" : activeLink.textContent;
+      if (content.contains(document.activeElement)) activeLink.focus({ preventScroll: true });
+      content.hidden = page === "home";
+      for (const view of views) view.hidden = view.dataset.view !== page;
+      if (page === "vfx" && !stopPreviews.length) {
+        stopPreviews = [...content.querySelectorAll(".gallery-preview")].map(setUpPreview);
+      }
+    }
+
+    async function switchPage() {
+      if (switching) return;
+      switching = true;
+      try {
+        while (currentPage !== pageFromHash()) {
+          const nextPage = pageFromHash();
+          const fullScreen = currentPage === "home" || nextPage === "home";
+          const animate = !reducedMotion.matches && typeof screenFade.animate === "function";
+          header.classList.toggle("above-fade", animate && !fullScreen);
+          const fadeOut = animate && screenFade.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 200, easing: "ease-in", fill: "both" }
+          );
+          if (fadeOut) await fadeOut.finished;
+
+          showPage(nextPage);
+          window.scrollTo(0, 0);
+
+          if (fadeOut) {
+            const fadeIn = screenFade.animate(
+              [{ opacity: 1 }, { opacity: 0 }],
+              { duration: 500, easing: "ease-out", fill: "both" }
+            );
+            fadeOut.cancel();
+            await fadeIn.finished;
+            fadeIn.cancel();
+          }
+        }
+      } finally {
+        header.classList.remove("above-fade");
+        switching = false;
+      }
+    }
+
+    history.scrollRestoration = "manual";
+    showPage(pageFromHash());
+    window.addEventListener("hashchange", switchPage);
+  </script>
 </body>
 </html>
