@@ -25,6 +25,23 @@ body {
   background: #140909;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: #000;
+    animation: page-fade-in 200ms ease-out both;
+  }
+}
+
+@keyframes page-fade-in {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 .backdrop {
   /* Match the reference's native tile size and roll by one tile per cycle. */
   --tile-width: 640px;
