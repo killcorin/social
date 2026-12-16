@@ -50,7 +50,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .screen-fade {
-        animation: page-fade-in 500ms ease-out 200ms both;
+        animation: page-fade-in 100ms ease-out 200ms both;
       }
     }
 
@@ -596,7 +596,7 @@
           if (fadeOut) {
             const fadeIn = screenFade.animate(
               [{ opacity: 1 }, { opacity: 0 }],
-              { duration: 500, easing: "ease-out", fill: "both" }
+              { duration: 100, easing: "ease-out", fill: "both" }
             );
             fadeOut.cancel();
             await fadeIn.finished;
