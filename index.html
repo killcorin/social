@@ -83,7 +83,7 @@
     .kit-page,
     .gallery-page,
     .gallery-instructions,
-    .home-intro,
+    .about-intro,
     .gallery-panel h2 {
       text-shadow: var(--text-glow);
     }
@@ -234,7 +234,7 @@
     }
 
     .gallery-page,
-    .home-intro {
+    .about-intro {
       font-family: "Lo-Res", ui-monospace, monospace;
     }
 
@@ -242,12 +242,12 @@
       margin: 0 0 clamp(1.5rem, 4vw, 3rem);
     }
 
-    .home-intro {
-      margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+    .about-intro {
+      margin: clamp(1.25rem, 3vw, 2rem) 1.25rem 0;
     }
 
     .gallery-instructions,
-    .home-intro {
+    .about-intro {
       font-size: 1.125rem;
       line-height: 1.4;
       text-align: center;
@@ -382,17 +382,11 @@
     <h1>killcorin</h1>
     <nav class="page-links" aria-label="site navigation">
       <a href="#home" aria-current="page">home</a>
+      <a href="#about">about</a>
       <a href="#vfx">vfx gallery</a>
       <a href="#kits">sound kits</a>
     </nav>
     <div class="home-details">
-      <p class="home-intro">
-        hi i'm corin<br>
-        i make music, content, and vfx<br>
-        my work is inspired by cultures of<br>
-        vocaloid, hard edm, metal, &amp; horror<br><br>
-        dm me on insta for music/vfx commissions ($$)
-      </p>
       <nav class="social-links" aria-label="social media">
         <a href="https://www.tiktok.com/">tiktok</a>
         <a href="https://www.instagram.com/">instagram</a>
@@ -402,6 +396,18 @@
     </div>
   </header>
   <main hidden>
+    <section data-view="about" hidden aria-label="about">
+      <p class="about-intro">
+        hi i'm corin<br>
+        i make music, content, and vfx<br>
+        my work is inspired by cultures of<br>
+        vocaloid, hard edm, metal, &amp; horror<br><br>
+        dm me on insta for music/vfx commissions ($$)
+      </p>
+      <nav class="social-links" aria-label="social media">
+        <a href="https://www.instagram.com/">instagram</a>
+      </nav>
+    </section>
     <section data-view="vfx" hidden class="gallery-page">
       <p class="gallery-instructions">
         <span class="hover-instructions">hover over visuals to view<br>click visuals to see original post</span>
