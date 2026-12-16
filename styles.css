@@ -125,6 +125,23 @@ body {
   text-decoration: underline;
 }
 
+.social-links.contact-links {
+  grid-template-columns: 1fr;
+  width: fit-content;
+  font-size: clamp(1.25rem, 3.5vw, 1.85rem);
+}
+
+.contact-links a {
+  justify-content: start;
+  gap: 0.375rem;
+  border-bottom: 0;
+}
+
+.contact-links a:is(:hover, :focus-visible) {
+  text-decoration: none;
+  text-shadow: var(--text-glow);
+}
+
 @keyframes drift {
   to {
     background-position: calc(var(--start-x) + var(--tile-width))
@@ -139,13 +156,14 @@ body {
 }
 
 .gallery-page {
-  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 6vw, 6rem) 4rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 7.5vw, 8rem) 4rem;
   font-family: "Lo-Res", ui-monospace, monospace;
   text-shadow: var(--text-glow);
 }
 
 .gallery-instructions {
   margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+  font-size: 1.125rem;
   line-height: 1.4;
   text-align: center;
 }
@@ -154,7 +172,7 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 6vw, 5rem);
-  max-width: 62rem;
+  max-width: 52rem;
   margin-inline: auto;
 }
 
