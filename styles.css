@@ -43,7 +43,6 @@ body {
 }
 
 .backdrop {
-  /* Match the reference's native tile size and roll by one tile per cycle. */
   --tile-width: 640px;
   --tile-height: 920px;
   --start-x: 64px;
