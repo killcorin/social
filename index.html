@@ -685,7 +685,7 @@
           header.classList.toggle("above-fade", animate);
           const fadeOut = animate && screenFade.animate(
             [{ opacity: 0 }, { opacity: 1 }],
-            { duration: 100, easing: "ease-in", fill: "both" }
+            { duration: 75, easing: "ease-in", fill: "both" }
           );
           if (fadeOut) await fadeOut.finished;
 
