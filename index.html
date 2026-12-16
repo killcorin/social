@@ -50,7 +50,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .screen-fade {
-        animation: page-fade-in 100ms ease-out 200ms both;
+        animation: page-fade-in 500ms ease-out 200ms both;
       }
     }
 
@@ -235,6 +235,20 @@
       text-align: center;
     }
 
+    .touch-instructions {
+      display: none;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .hover-instructions {
+        display: none;
+      }
+
+      .touch-instructions {
+        display: inline;
+      }
+    }
+
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -275,6 +289,8 @@
       color: inherit;
       background: #120c0e;
       cursor: pointer;
+      -webkit-touch-callout: none;
+      user-select: none;
     }
 
     .gallery-preview img {
@@ -346,7 +362,7 @@
 <body>
   <header class="site-header" data-page="home">
     <h1>killcorin</h1>
-    <nav class="page-links" aria-label="Site navigation">
+    <nav class="page-links" aria-label="site navigation">
       <a href="#home" aria-current="page">home</a>
       <a href="#vfx">vfx gallery</a>
       <a href="#kits">sound kits</a>
@@ -355,40 +371,43 @@
   </header>
   <main hidden>
     <section data-view="vfx" hidden class="gallery-page">
-      <p class="gallery-instructions">hover over visuals to view<br>click visuals to see original post</p>
-      <section class="gallery-grid" aria-label="VFX portfolio">
+      <p class="gallery-instructions">
+        <span class="hover-instructions">hover over visuals to view<br>click visuals to see original post</span>
+        <span class="touch-instructions">hold visuals to view<br>tap visuals to see original post</span>
+      </p>
+      <section class="gallery-grid" aria-label="vfx portfolio">
         <article class="gallery-panel">
           <h2>killcorin beatpost</h2>
           <p><time datetime="2026-04">april 2026</time></p>
-          <button class="gallery-preview" type="button" aria-label="Preview killcorin beatpost" data-gif="./images/killcorin2.gif">
+          <button class="gallery-preview" type="button" aria-label="preview killcorin beatpost" data-gif="./images/killcorin2.gif">
             <img class="gif-still" alt="">
           </button>
         </article>
         <article class="gallery-panel">
           <h2>neekoh beatpost</h2>
           <p><time datetime="2026-11">november 2026</time></p>
-          <button class="gallery-preview" type="button" aria-label="Preview neekoh beatpost" data-gif="./images/neekoh.gif">
+          <button class="gallery-preview" type="button" aria-label="preview neekoh beatpost" data-gif="./images/neekoh.gif">
             <img class="gif-still" alt="">
           </button>
         </article>
         <article class="gallery-panel">
           <h2>razxe beatpost</h2>
           <p><time datetime="2026-10">october 2026</time></p>
-          <button class="gallery-preview" type="button" aria-label="Preview razxe beatpost" data-gif="./images/razxe.gif">
+          <button class="gallery-preview" type="button" aria-label="preview razxe beatpost" data-gif="./images/razxe.gif">
             <img class="gif-still" alt="">
           </button>
         </article>
         <article class="gallery-panel">
           <h2>unealty beatpost</h2>
           <p><time datetime="2026-08">august 2026</time></p>
-          <button class="gallery-preview" type="button" aria-label="Preview unealty beatpost" data-gif="./images/unealty.gif">
+          <button class="gallery-preview" type="button" aria-label="preview unealty beatpost" data-gif="./images/unealty.gif">
             <img class="gif-still" alt="">
           </button>
         </article>
         <article class="gallery-panel">
           <h2>sp0b beatpost</h2>
           <p><time datetime="2026-08">august 2026</time></p>
-          <button class="gallery-preview" type="button" aria-label="Preview sp0b beatpost" data-gif="./images/spob.gif">
+          <button class="gallery-preview" type="button" aria-label="preview sp0b beatpost" data-gif="./images/spob.gif">
             <img class="gif-still" alt="">
           </button>
         </article>
@@ -396,7 +415,7 @@
     </section>
 
     <section data-view="kits" hidden class="kit-page" aria-labelledby="kit-heading">
-      <a href="https://www.instagram.com/p/DR71GUXkucX" aria-label="View the re10k drum kit post on Instagram">
+      <a href="https://www.instagram.com/p/DR71GUXkucX" aria-label="view the re10k drum kit post on instagram">
         <img class="kit-cover" src="./images/cover_re10k.png" loading="lazy" alt="">
       </a>
       <div class="kit-details">
@@ -417,7 +436,7 @@
       </div>
     </section>
 
-    <nav data-view="contact" hidden class="social-links" aria-label="Social media">
+    <nav data-view="contact" hidden class="social-links" aria-label="social media">
       <a href="https://www.tiktok.com/">tiktok</a>
       <a href="https://www.instagram.com/">instagram</a>
       <a href="https://soundcloud.com/">soundcloud</a>
@@ -469,6 +488,17 @@
       let gif;
       let live;
       let wantsPlayback = false;
+      let touchStart;
+      let holdTimer;
+      let touchClick = false;
+      let suppressTouchClick = false;
+      let touchPlayback = false;
+      let visibility;
+
+      function cancelHold() {
+        clearTimeout(holdTimer);
+        touchStart = null;
+      }
 
       function play() {
         wantsPlayback = true;
@@ -486,6 +516,9 @@
       }
 
       function stop() {
+        cancelHold();
+        visibility?.unobserve(button);
+        touchPlayback = false;
         wantsPlayback = false;
         button.classList.remove("is-playing");
         if (live) {
@@ -499,15 +532,16 @@
         try {
           const response = await fetch(button.dataset.gif);
           if (!response.ok) throw new Error("The GIF could not be loaded.");
-          const buffer = await response.arrayBuffer();
-          const stillUrl = URL.createObjectURL(firstFrameGif(new Uint8Array(buffer)));
+          const source = await response.blob();
+          const bytes = new Uint8Array(await source.arrayBuffer());
+          const stillUrl = URL.createObjectURL(firstFrameGif(bytes));
           try {
             still.src = stillUrl;
             await still.decode();
           } finally {
             URL.revokeObjectURL(stillUrl);
           }
-          gif = new Blob([buffer], { type: "image/gif" });
+          gif = source.slice(0, source.size, "image/gif");
           if (wantsPlayback) play();
         } catch {
           still.remove();
@@ -521,21 +555,59 @@
       button.addEventListener("pointerleave", (event) => {
         if (event.pointerType !== "touch") stop();
       });
+      button.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary) return;
+        cancelHold();
+        touchClick = event.pointerType === "touch";
+        suppressTouchClick = false;
+        if (!touchClick) return;
+
+        touchStart = event;
+        holdTimer = setTimeout(() => {
+          suppressTouchClick = true;
+          touchPlayback = true;
+          visibility ??= new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting && touchPlayback) stop();
+          });
+          visibility.observe(button);
+          play();
+        }, 750);
+      });
+      button.addEventListener("pointermove", (event) => {
+        if (!touchStart || event.pointerId !== touchStart.pointerId) return;
+        if (Math.hypot(event.clientX - touchStart.clientX, event.clientY - touchStart.clientY) > 10) {
+          suppressTouchClick = true;
+          cancelHold();
+        }
+      });
+      button.addEventListener("pointerup", (event) => {
+        if (event.pointerId === touchStart?.pointerId) cancelHold();
+      });
+      button.addEventListener("pointercancel", (event) => {
+        if (event.pointerId !== touchStart?.pointerId) return;
+        suppressTouchClick = true;
+        cancelHold();
+      });
+      button.addEventListener("contextmenu", (event) => {
+        if (touchClick) event.preventDefault();
+      });
       button.addEventListener("focus", () => {
         if (button.matches(":focus-visible")) play();
       });
-      button.addEventListener("blur", stop);
+      button.addEventListener("blur", () => {
+        if (!touchPlayback) stop();
+      });
       button.addEventListener("click", (event) => {
+        const tapped = event.pointerType === "touch" || (event.detail > 0 && touchClick);
+        if (tapped && suppressTouchClick) return;
         const destination = button.dataset.url?.trim();
         if (destination) {
           window.location.assign(destination);
-        } else if (event.pointerType === "mouse" && button.matches(":hover")) {
           return;
-        } else if (wantsPlayback) {
-          stop();
-        } else {
-          play();
         }
+        if (tapped || (event.pointerType === "mouse" && button.matches(":hover"))) return;
+        if (wantsPlayback) stop();
+        else play();
       });
 
       loadPreview();
@@ -579,14 +651,13 @@
       if (switching) return;
       switching = true;
       try {
-        while (currentPage !== pageFromHash()) {
-          const nextPage = pageFromHash();
+        for (let nextPage = pageFromHash(); currentPage !== nextPage; nextPage = pageFromHash()) {
           const fullScreen = currentPage === "home" || nextPage === "home";
           const animate = !reducedMotion.matches && typeof screenFade.animate === "function";
           header.classList.toggle("above-fade", animate && !fullScreen);
           const fadeOut = animate && screenFade.animate(
             [{ opacity: 0 }, { opacity: 1 }],
-            { duration: 200, easing: "ease-in", fill: "both" }
+            { duration: 100, easing: "ease-in", fill: "both" }
           );
           if (fadeOut) await fadeOut.finished;
 
@@ -596,7 +667,7 @@
           if (fadeOut) {
             const fadeIn = screenFade.animate(
               [{ opacity: 1 }, { opacity: 0 }],
-              { duration: 100, easing: "ease-out", fill: "both" }
+              { duration: 500, easing: "ease-out", fill: "both" }
             );
             fadeOut.cancel();
             await fadeIn.finished;
