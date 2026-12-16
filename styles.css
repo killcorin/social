@@ -57,6 +57,13 @@ body {
   text-align: center;
 }
 
+.site-header[data-page="index"] {
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-content: center;
+  padding: 1.25rem;
+}
+
 .site-header h1 {
   max-width: 100%;
   overflow-wrap: anywhere;
