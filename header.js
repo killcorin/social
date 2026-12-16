@@ -1,7 +1,7 @@
 const header = document.querySelector(".site-header");
 
 header.innerHTML = `
-  <h1>killcorin</h1>
+  <h1>killcorin2</h1>
   <nav class="page-links" aria-label="Site navigation">
     <a href="./index.html">home</a>
     <a href="./vfx.html">vfx gallery</a>
