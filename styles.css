@@ -124,6 +124,7 @@ body {
   margin: clamp(1.5rem, 4vw, 3rem) auto 0;
   padding-inline: 1.25rem;
   font: 1rem "Lo-Res", ui-monospace, monospace;
+  text-shadow: var(--text-glow);
 }
 
 .social-links a {
@@ -144,6 +145,8 @@ body {
   aspect-ratio: 1;
   background: url("./images/redirect.png") center / contain no-repeat;
   image-rendering: pixelated;
+  filter: drop-shadow(0 0 2px rgb(255 255 255 / 24%))
+    drop-shadow(0 0 4px rgb(255 255 255 / 14%));
 }
 
 .social-links a:is(:hover, :focus-visible) {
@@ -164,7 +167,6 @@ body {
 
 .contact-links a:is(:hover, :focus-visible) {
   text-decoration: none;
-  text-shadow: var(--text-glow);
 }
 
 @keyframes drift {
