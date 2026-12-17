@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>killcorin</title>
+  <link rel="icon" href="./images/favicon.ico">
   <link rel="preload" href="./fonts/pixelta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/lo-res.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -142,7 +143,8 @@
       text-underline-offset: 0.22em;
     }
 
-    .page-links a:is(:hover, :focus-visible) {
+    .page-links a:is(:hover, :focus-visible),
+    .social-links a:is(:hover, :focus-visible) {
       text-decoration: underline;
     }
 
@@ -381,10 +383,10 @@
     </nav>
     <div class="home-details">
       <nav class="social-links" aria-label="social media">
-        <a href="https://www.tiktok.com/@killcorin">tiktok</a>
-        <a href="https://www.instagram.com/killcorin">instagram</a>
-        <a href="https://soundcloud.com/killcorin">soundcloud</a>
-        <a href="https://discord.gg/pv55PmNcm9">discord</a>
+        <a href="https://www.tiktok.com/">tiktok</a>
+        <a href="https://www.instagram.com/">instagram</a>
+        <a href="https://soundcloud.com/">soundcloud</a>
+        <a href="https://discord.com/">discord</a>
       </nav>
     </div>
   </header>
@@ -398,7 +400,7 @@
         dm me on insta for music/vfx commissions ($$)
       </p>
       <nav class="social-links" aria-label="social media">
-        <a href="https://www.instagram.com/killcorin">instagram</a>
+        <a href="https://www.instagram.com/">instagram</a>
       </nav>
     </section>
     <section data-view="vfx" hidden class="gallery-page">
@@ -410,35 +412,35 @@
         <article class="gallery-panel">
           <h2>killcorin beatpost</h2>
           <p><time datetime="2026-04">april 2026</time></p>
-          <button class="gallery-preview" type="button" aria-label="preview killcorin beatpost" data-gif="./images/killcorin2.gif">
+          <button class="gallery-preview" type="button" aria-label="preview killcorin beatpost" data-gif="./images/killcorin2.gif" data-url="https://www.instagram.com/p/DWrrDhmEoFA">
             <img class="gif-still" alt="">
           </button>
         </article>
         <article class="gallery-panel">
           <h2>neekoh beatpost</h2>
           <p><time datetime="2026-11">november 2026</time></p>
-          <button class="gallery-preview" type="button" aria-label="preview neekoh beatpost" data-gif="./images/neekoh.gif">
+          <button class="gallery-preview" type="button" aria-label="preview neekoh beatpost" data-gif="./images/neekoh.gif" data-url="https://www.instagram.com/p/DgEFbI1D729">
             <img class="gif-still" alt="">
           </button>
         </article>
         <article class="gallery-panel">
           <h2>razxe beatpost</h2>
           <p><time datetime="2026-10">october 2026</time></p>
-          <button class="gallery-preview" type="button" aria-label="preview razxe beatpost" data-gif="./images/razxe.gif">
+          <button class="gallery-preview" type="button" aria-label="preview razxe beatpost" data-gif="./images/razxe.gif" data-url="https://www.instagram.com/p/DeNEL65EWxi">
             <img class="gif-still" alt="">
           </button>
         </article>
         <article class="gallery-panel">
           <h2>unealty beatpost</h2>
           <p><time datetime="2026-08">august 2026</time></p>
-          <button class="gallery-preview" type="button" aria-label="preview unealty beatpost" data-gif="./images/unealty.gif">
+          <button class="gallery-preview" type="button" aria-label="preview unealty beatpost" data-gif="./images/unealty.gif" data-url="https://www.instagram.com/p/Dcs5W8Yl-E5">
             <img class="gif-still" alt="">
           </button>
         </article>
         <article class="gallery-panel">
           <h2>sp0b beatpost</h2>
           <p><time datetime="2026-08">august 2026</time></p>
-          <button class="gallery-preview" type="button" aria-label="preview sp0b beatpost" data-gif="./images/spob.gif">
+          <button class="gallery-preview" type="button" aria-label="preview sp0b beatpost" data-gif="./images/spob.gif" data-url="https://www.instagram.com/p/Db6dIovFdd8">
             <img class="gif-still" alt="">
           </button>
         </article>
@@ -664,7 +666,6 @@
         if (link === activeLink) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       }
-      document.title = page === "home" ? "killcorin" : activeLink.textContent;
       if (content.contains(document.activeElement) || homeDetails.contains(document.activeElement)) {
         activeLink.focus({ preventScroll: true });
       }
